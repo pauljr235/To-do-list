@@ -1,14 +1,16 @@
-import { createGlobalStyle } from "styled-components";
+import styled, { createGlobalStyle } from "styled-components";
 
-const GlobalCss = createGlobalStyle`
+export const GlobalCss = createGlobalStyle`
 
     *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     font-family: 'Roboto, sans-serif';
-
-}
+    }
 `;
 
-export default GlobalCss;
+export const Container = styled.div`
+    display: grid;
+    grid-template-columns: 224px auto;
+`

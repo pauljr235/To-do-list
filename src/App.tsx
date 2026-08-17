@@ -1,14 +1,16 @@
-import GlobalCss from "./styles";
-
-
-
+import SideBar from "./containers/SideBar";
+import TaskList from "./containers/TaskList";
+import { Container, GlobalCss } from "./styles";
 
 function App() {
   return (
-    <div>
-      <GlobalCss/>
-      <h1>Olá</h1>
-    </div>
+    <>
+      <GlobalCss />
+      <Container>
+        <SideBar />
+        <TaskList />
+      </Container>
+    </>
   );
 }
 
