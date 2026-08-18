@@ -1,5 +1,12 @@
 import styled, { createGlobalStyle } from "styled-components";
 
+export const cores = {
+    cinzaEscuro: '#5E5E5E',
+    cinzaClaro: '#EEEEEE',
+    branco: '#FCFCFC',
+    azul: '#1E90FF'
+}
+
 export const GlobalCss = createGlobalStyle`
 
     *{
