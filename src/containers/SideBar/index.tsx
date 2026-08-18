@@ -3,8 +3,8 @@ import { Aside, Filter, FilterBar } from "./styles";
 
 
 const SideBar = () => (
-  <aside>
-    <Aside>
+  <Aside>
+    <div>
       <FilterBar type="text" placeholder="Procurar" />
       <Filter>
         <CardFilter counter={1} label={'pendente'} />
@@ -14,8 +14,8 @@ const SideBar = () => (
         <CardFilter counter={5} label={'normal'} />
         <CardFilter counter={10} label={'todas'} ativo />
       </Filter>
-    </Aside>
-  </aside>
+    </div>
+  </Aside>
 );
 
 export default SideBar;

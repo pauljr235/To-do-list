@@ -4,7 +4,13 @@ export const cores = {
     cinzaEscuro: '#5E5E5E',
     cinzaClaro: '#EEEEEE',
     branco: '#FCFCFC',
-    azul: '#1E90FF'
+    azul: '#1E90FF',
+    preto: '#000000',
+    laranja: '#E1A32A',
+    amarelo: '#F0C11A',
+    chumbo: '#2F3640',
+    vermelho: '#C23616',
+    verde: '#44BD32'
 }
 
 export const GlobalCss = createGlobalStyle`
@@ -14,6 +20,7 @@ export const GlobalCss = createGlobalStyle`
     margin: 0;
     box-sizing: border-box;
     font-family: 'Roboto, sans-serif';
+    list-style: none;
     }
 `;
 

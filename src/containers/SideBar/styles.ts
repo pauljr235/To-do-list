@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { cores } from "../../styles";
 
 
-export const Aside = styled.div`
+export const Aside = styled.aside`
     padding: 16px;
     height: 100vh;
     background-color: ${cores.cinzaClaro};
