@@ -3,7 +3,9 @@ import { cores } from "../../styles";
 
 import { Props } from ".";
 
-export const Card = styled.div<Props>`
+type PropsNoLabelNoNumber = Omit<Props, 'counter' | 'label'>
+
+export const Card = styled.div<PropsNoLabelNoNumber>`
   padding: 8px;
   color: ${(props) => (props.ativo ? cores.azul : cores.cinzaEscuro)};
   background-color: ${cores.branco};

@@ -2,12 +2,14 @@ import { Card, Counter, Label } from "./styles"
 
 export type Props = {
     ativo?: boolean
+    counter: number
+    label: string
 } 
 
-const CardFilter = ({ativo}: Props) => (
+const CardFilter = ({ativo, counter, label}: Props) => (
     <Card ativo={ativo}>
-        <Counter>3</Counter>
-        <Label>pendente</Label>
+        <Counter>{counter}</Counter>
+        <Label>{label}</Label>
     </Card>
 )
 
