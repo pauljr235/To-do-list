@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ActionBar, Button, Card, Description, Tag, Title } from "./styles";
+import { ActionBar, Button, ButtonCancelarRemover, ButtonSalvar, Card, Description, Tag, Title } from "./styles";
 
 type Props = {
   title: string;
@@ -14,19 +14,19 @@ const TaskCard = ({ title, priority, status, description }: Props) => {
   return (
     <Card>
       <Title>{title}</Title>
-      <Tag>{priority}</Tag>
-      <Tag>{status}</Tag>
+      <Tag priority={priority}>{priority}</Tag>
+      <Tag status={status}>{status}</Tag>
       <Description value={description} />
       <ActionBar>
         {editing ? (
           <>
-            <Button>Salvar</Button>
-            <Button onClick={() => setEditing(false)}>Cancelar</Button>
+            <ButtonSalvar>Salvar</ButtonSalvar>
+            <ButtonCancelarRemover onClick={() => setEditing(false)}>Cancelar</ButtonCancelarRemover>
           </>
         ) : (
           <>
             <Button onClick={() => setEditing(true)}>Editar</Button>
-            <Button>Remover</Button>
+            <ButtonCancelarRemover>Remover</ButtonCancelarRemover>
           </>
         )}
       </ActionBar>

@@ -1,6 +1,23 @@
 import styled from "styled-components"
 import { cores } from "../../styles"
 
+export type TagProps = {
+    priority?: string
+    status?: string
+}
+
+function changeTagColor(props: TagProps): string{
+    if('status' in props){
+        if(props.status === 'pendente') return cores.amarelo
+        if(props.status === 'concluída') return cores.verde
+    } else if ('priority' in props){
+        if(props.priority === 'urgente') return cores.vermelho
+        if(props.priority === 'importante') return cores.laranja
+    }
+    return cores.cinzaClaro
+}
+
+
 export const Card = styled.div`
     background-color: ${cores.branco};
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
@@ -14,10 +31,10 @@ export const Title = styled.h3`
     margin-bottom: 14px;
 `
 
-export const Tag = styled.div`
+export const Tag = styled.div<TagProps>`
     padding: 4px 8px;
     color: ${cores.branco};
-    background-color: ${cores.laranja};
+    background-color: ${(props) => changeTagColor(props)};
     font-weight: bold;
     font-size: 10px;
     display: inline-block;
@@ -54,4 +71,11 @@ export const Button = styled.button`
     cursor: pointer;
     margin-right: 8px;
     margin-top: 18px;
+`
+
+export const ButtonSalvar = styled(Button)`
+    background-color: ${cores.verde};
+`
+export const ButtonCancelarRemover = styled(Button)`
+    background-color: ${cores.vermelho};
 `
