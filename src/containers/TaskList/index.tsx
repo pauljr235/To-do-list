@@ -1,23 +1,25 @@
 import TaskCard from "../../components/TaskCard";
 import { Container } from "./styles";
 
+import * as enums from '../../utils/enums/TaskCard'
+
 const tasks = [
   {
     title: 'Estudar programação',
-    priority: 'importante',
-    status: 'pendente',
+    priority: enums.Prioridade.IMPORTANTE,
+    status: enums.Status.PENDENTE,
     description: 'Aprofundar em estruturas de repetição'
   },
   {
     title: 'Pagar a conta da internet',
-    priority: 'urgente',
-    status: 'concluída',
+    priority: enums.Prioridade.URGENTE,
+    status: enums.Status.CONCLUIDA,
     description: 'Baixar a fatura'
   },
     {
     title: 'Ir ao mercado',
-    priority: 'normal',
-    status: 'pendente',
+    priority: enums.Prioridade.NORMAL,
+    status: enums.Status.PENDENTE,
     description: 'Comprar produtos de limpezar e Carne'
   }
 

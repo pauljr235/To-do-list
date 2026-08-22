@@ -1,21 +1,26 @@
 import styled from "styled-components"
 import { cores } from "../../styles"
 
+import * as enums from '../../utils/enums/TaskCard'
+
 export type TagProps = {
-    priority?: string
-    status?: string
+    priority?: enums.Prioridade
+    status?: enums.Status
+    parameter: 'status' | 'priority'
 }
 
 function changeTagColor(props: TagProps): string{
-    if('status' in props){
-        if(props.status === 'pendente') return cores.amarelo
-        if(props.status === 'concluída') return cores.verde
-    } else if ('priority' in props){
-        if(props.priority === 'urgente') return cores.vermelho
-        if(props.priority === 'importante') return cores.laranja
+    if(props.parameter === 'status'){
+        if(props.status === enums.Status.PENDENTE) return cores.amarelo
+        if(props.status === enums.Status.CONCLUIDA) return cores.verde
+    } else {
+        if(props.priority === enums.Prioridade.URGENTE) return cores.vermelho
+        if(props.priority === enums.Prioridade.IMPORTANTE) return cores.laranja
     }
     return cores.cinzaClaro
 }
+
+
 
 
 export const Card = styled.div`

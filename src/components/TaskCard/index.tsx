@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { ActionBar, Button, ButtonCancelarRemover, ButtonSalvar, Card, Description, Tag, Title } from "./styles";
 
+import * as enums from '../../utils/enums/TaskCard'
+
 type Props = {
   title: string;
-  priority: string;
-  status: string;
+  priority: enums.Prioridade;
+  status: enums.Status;
   description: string;
 };
 
@@ -14,8 +16,8 @@ const TaskCard = ({ title, priority, status, description }: Props) => {
   return (
     <Card>
       <Title>{title}</Title>
-      <Tag priority={priority}>{priority}</Tag>
-      <Tag status={status}>{status}</Tag>
+      <Tag parameter="priority" priority={priority}>{priority}</Tag>
+      <Tag parameter="status" status={status}>{status}</Tag>
       <Description value={description} />
       <ActionBar>
         {editing ? (
