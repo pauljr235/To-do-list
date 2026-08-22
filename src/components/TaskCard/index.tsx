@@ -1,33 +1,96 @@
-import { useState } from "react";
-import { ActionBar, Button, ButtonCancelarRemover, ButtonSalvar, Card, Description, Tag, Title } from "./styles";
+import { useEffect, useState } from "react";
+import type { ChangeEvent } from "react";
+import {
+  ActionBar,
+  Button,
+  ButtonCancelarRemover,
+  ButtonSalvar,
+  Card,
+  Description,
+  Tag,
+  Title,
+} from "./styles";
 
-import * as enums from '../../utils/enums/TaskCard'
 import Task from "../../models/Task";
 import { useDispatch } from "react-redux";
-import { remove } from "../../store/reducers/tasks";
+import { remove, edit } from "../../store/reducers/tasks";
 
-type Props = Task
+type Props = Task;
 
-const TaskCard = ({ title, priority, status, description, id }: Props) => {
-  const dispatch = useDispatch()
+const TaskCard = ({
+  title,
+  priority,
+  status,
+  description: originalDescription,
+  id,
+}: Props) => {
+  const dispatch = useDispatch();
+
   const [editing, setEditing] = useState(false);
+  const [description, setDescription] = useState("");
+
+  useEffect(() => {
+    if (originalDescription.length > 0) {
+      setDescription(originalDescription);
+    }
+  }, [originalDescription]);
+
+  function cancelDescription() {
+    setEditing(false);
+    setDescription(originalDescription);
+  }
 
   return (
     <Card>
       <Title>{title}</Title>
-      <Tag parameter="priority" priority={priority}>{priority}</Tag>
-      <Tag parameter="status" status={status}>{status}</Tag>
-      <Description value={description} />
+
+      <Tag parameter="priority" priority={priority}>
+        {priority}
+      </Tag>
+
+      <Tag parameter="status" status={status}>
+        {status}
+      </Tag>
+
+      <Description
+        disabled={!editing}
+        value={description}
+        onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+          setDescription(e.target.value)
+        }
+      />
+
       <ActionBar>
         {editing ? (
           <>
-            <ButtonSalvar>Salvar</ButtonSalvar>
-            <ButtonCancelarRemover onClick={() => setEditing(false)}>Cancelar</ButtonCancelarRemover>
+            <ButtonSalvar
+              onClick={() => {
+                dispatch(
+                  edit({
+                    title,
+                    priority,
+                    status,
+                    description,
+                    id,
+                  }),
+                );
+                ~setEditing(false);
+              }}
+            >
+              Salvar
+            </ButtonSalvar>
+
+            <ButtonCancelarRemover onClick={cancelDescription}>
+              Cancelar
+            </ButtonCancelarRemover>
           </>
         ) : (
           <>
             <Button onClick={() => setEditing(true)}>Editar</Button>
-            <ButtonCancelarRemover onClick={() => dispatch(remove(id))}>Remover</ButtonCancelarRemover>
+
+            <ButtonCancelarRemover onClick={() => dispatch(remove(id))}>
+              Remover
+            </ButtonCancelarRemover>
           </>
         )}
       </ActionBar>

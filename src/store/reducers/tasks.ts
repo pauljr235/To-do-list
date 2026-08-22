@@ -34,9 +34,15 @@ const tasksSlice = createSlice({
     remove: (state, action: PayloadAction<number>) => {
       state.items = state.items.filter((task) => task.id !== action.payload);
     },
+    edit: (state, action: PayloadAction<Task>) => {
+      const index = state.items.findIndex((t) => t.id === action.payload.id);
+      if (index >= 0) {
+        state.items[index] = action.payload;
+      }
+    },
   },
 });
 
-export const { remove } = tasksSlice.actions;
+export const { remove, edit } = tasksSlice.actions;
 
 export default tasksSlice.reducer;
