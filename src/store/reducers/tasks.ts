@@ -5,32 +5,34 @@ import * as enums from "../../utils/enums/TaskCard";
 
 const tasksSlice = createSlice({
   name: "tasks",
-  initialState: [
-    new Task(
-      "Estudar JS",
-      enums.Prioridade.IMPORTANTE,
-      enums.Status.PENDENTE,
-      "Aprofundar em estruturas de repetição",
-      1,
-    ),
-    new Task(
-      "Pagar conta da Internet",
-      enums.Prioridade.URGENTE,
-      enums.Status.CONCLUIDA,
-      "Baixar a fatura",
-      2,
-    ),
-    new Task(
-      "Ir ao mercado",
-      enums.Prioridade.NORMAL,
-      enums.Status.PENDENTE,
-      "Comprar produtos de limpezar e Carne",
-      3,
-    ),
-  ],
+  initialState: {
+    items: [
+      new Task(
+        "Estudar JS",
+        enums.Prioridade.IMPORTANTE,
+        enums.Status.PENDENTE,
+        "Aprofundar em estruturas de repetição",
+        1,
+      ),
+      new Task(
+        "Pagar conta da Internet",
+        enums.Prioridade.URGENTE,
+        enums.Status.CONCLUIDA,
+        "Baixar a fatura",
+        2,
+      ),
+      new Task(
+        "Ir ao mercado",
+        enums.Prioridade.NORMAL,
+        enums.Status.PENDENTE,
+        "Comprar produtos de limpezar e Carne",
+        3,
+      ),
+    ],
+  },
   reducers: {
     remove: (state, action: PayloadAction<number>) => {
-      state = state.filter((task) => task.id !== action.payload);
+      state.items = state.items.filter((task) => task.id !== action.payload);
     },
   },
 });

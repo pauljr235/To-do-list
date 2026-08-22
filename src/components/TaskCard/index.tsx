@@ -2,15 +2,14 @@ import { useState } from "react";
 import { ActionBar, Button, ButtonCancelarRemover, ButtonSalvar, Card, Description, Tag, Title } from "./styles";
 
 import * as enums from '../../utils/enums/TaskCard'
+import Task from "../../models/Task";
+import { useDispatch } from "react-redux";
+import { remove } from "../../store/reducers/tasks";
 
-type Props = {
-  title: string;
-  priority: enums.Prioridade;
-  status: enums.Status;
-  description: string;
-};
+type Props = Task
 
-const TaskCard = ({ title, priority, status, description }: Props) => {
+const TaskCard = ({ title, priority, status, description, id }: Props) => {
+  const dispatch = useDispatch()
   const [editing, setEditing] = useState(false);
 
   return (
@@ -28,7 +27,7 @@ const TaskCard = ({ title, priority, status, description }: Props) => {
         ) : (
           <>
             <Button onClick={() => setEditing(true)}>Editar</Button>
-            <ButtonCancelarRemover>Remover</ButtonCancelarRemover>
+            <ButtonCancelarRemover onClick={() => dispatch(remove(id))}>Remover</ButtonCancelarRemover>
           </>
         )}
       </ActionBar>
