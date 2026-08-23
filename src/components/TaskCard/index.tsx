@@ -74,7 +74,6 @@ const TaskCard = ({
                     id,
                   }),
                 );
-
                 setEditing(false);
               }}
             >
@@ -87,13 +86,9 @@ const TaskCard = ({
           </>
         ) : (
           <>
-            <Button onClick={() => setEditing(true)}>
-              Editar
-            </Button>
+            <Button onClick={() => setEditing(true)}>Editar</Button>
 
-            <ButtonCancelarRemover
-              onClick={() => dispatch(remove(id))}
-            >
+            <ButtonCancelarRemover onClick={() => dispatch(remove(id))}>
               Remover
             </ButtonCancelarRemover>
           </>
